@@ -125,9 +125,13 @@ export const siteConfig = {
     },
   ],
   now: [
-    "Learning Python",
-    "Building Game Zone",
-  ],
+    { title: "Learning Python" },
+    {
+      title: "Building AshikNow",
+      note: "A personal analytics hub pulling live stats from every platform I'm on: code, chess, typing, music, films and more.",
+      link: "https://ashiknow.vercel.app",
+    },
+  ] as { title: string; note?: string; link?: string }[],
   available: true,
   availabilityText: "Available for work",
   resumePath: "/Ashik_k.pdf",
