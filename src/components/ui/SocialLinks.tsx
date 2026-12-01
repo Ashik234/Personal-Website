@@ -5,7 +5,12 @@ export default function SocialLinks({ className = "" }: { className?: string }) 
   const items = [
     { href: siteConfig.socials.github, icon: Github, label: "GitHub" },
     { href: siteConfig.socials.linkedin, icon: Linkedin, label: "LinkedIn" },
-    { href: `mailto:${siteConfig.socials.email}`, icon: Mail, label: "Email" },
+    {
+      // Gmail web compose in a new tab — mailto: opens the OS mail app (often unset/Outlook)
+      href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(siteConfig.socials.email)}`,
+      icon: Mail,
+      label: "Email",
+    },
   ];
   return (
     <div className={`flex items-center gap-4 ${className}`}>
