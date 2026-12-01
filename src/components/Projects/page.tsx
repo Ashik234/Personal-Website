@@ -7,7 +7,15 @@ import SatTerminal from "./SatTerminal";
 
 type Project = (typeof siteConfig.projects)[number];
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectCard({
+  project,
+  index,
+  className = "",
+}: {
+  project: Project;
+  index: number;
+  className?: string;
+}) {
   const [open, setOpen] = useState(false);
   const hasTerminal = "terminal" in project && project.terminal;
 
@@ -15,7 +23,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     <motion.article
       className={`relative flex flex-col rounded-2xl border border-black/10 bg-neutral-100/50 p-6 transition hover:border-black/20 dark:border-white/10 dark:bg-neutral-900/50 dark:hover:border-white/20 ${
         hasTerminal ? "group cursor-pointer" : ""
-      }`}
+      } ${className}`}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
@@ -94,10 +102,19 @@ export default function ProjectsPage() {
         projects
       </motion.h2>
 
-      <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
-        {siteConfig.projects.map((project, i) => (
-          <ProjectCard key={project.name} project={project} index={i} />
-        ))}
+      {/* 4-col grid, each card spans 2 → an odd last card can sit centred (cols 2–3) */}
+      <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-4">
+        {siteConfig.projects.map((project, i, all) => {
+          const centreLast = all.length % 2 === 1 && i === all.length - 1;
+          return (
+            <ProjectCard
+              key={project.name}
+              project={project}
+              index={i}
+              className={`md:col-span-2 ${centreLast ? "md:col-start-2" : ""}`}
+            />
+          );
+        })}
       </div>
     </section>
   );

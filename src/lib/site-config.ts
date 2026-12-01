@@ -82,14 +82,6 @@ export const siteConfig = {
       terminal: true,
     },
     {
-      name: "AshikNow",
-      description:
-        "A live personal stats hub. One terminal-styled page pulling live data from every platform I'm on: code, chess, typing, music, films and more, with journey pages and compare mode.",
-      tech: ["TypeScript", "Next.js", "React", "Vercel"],
-      repo: "https://github.com/Ashik234/AshikNow",
-      live: "https://ashiknow.vercel.app",
-    },
-    {
       name: "Pause-ture",
       description:
         "A Windows break-reminder app that actually stops you, with fullscreen countdown-gated popups for eye, posture, water and walk breaks, idle detection and a ~4 MB Tauri installer.",
