@@ -1,5 +1,6 @@
 import { Github, Linkedin, Mail } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+import CopyEmailButton from "./CopyEmailButton";
 
 export default function SocialLinks({ className = "" }: { className?: string }) {
   const items = [
@@ -26,6 +27,7 @@ export default function SocialLinks({ className = "" }: { className?: string }) 
           <Icon className="h-5 w-5" />
         </a>
       ))}
+      <CopyEmailButton email={siteConfig.socials.email} />
     </div>
   );
 }
