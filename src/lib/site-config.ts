@@ -82,20 +82,28 @@ export const siteConfig = {
       terminal: true,
     },
     {
+      name: "Hikae",
+      description:
+        "A keyboard-first clipboard manager for Windows that learns what you paste most, files items into boards, and makes even screenshots searchable with offline OCR, all encrypted on your PC.",
+      tech: ["Rust", "Tauri", "React", "TypeScript"],
+      repo: "https://github.com/Ashik234/hikae",
+      live: "https://github.com/Ashik234/hikae/releases/latest",
+    },
+    {
+      name: "CineBox",
+      description:
+        "A walkable 3D video rental store in the browser. Wander the aisles in first person, pull a real movie case off the shelf, and see where it's streaming right now.",
+      tech: ["TypeScript", "Next.js", "React Three Fiber", "TMDB"],
+      repo: "https://github.com/Ashik234/CineBox",
+      live: "https://cine-boxx.vercel.app",
+    },
+    {
       name: "Pause-ture",
       description:
         "A Windows break-reminder app that actually stops you, with fullscreen countdown-gated popups for eye, posture, water and walk breaks, idle detection and a ~4 MB Tauri installer.",
       tech: ["Rust", "Tauri", "TypeScript"],
       repo: "https://github.com/Ashik234/Pause-ture",
       live: "",
-    },
-    {
-      name: "Matchday",
-      description:
-        "A football World Cup companion app with fixtures, teams and match data in a fast, modern interface.",
-      tech: ["TypeScript", "Next.js", "React"],
-      repo: "https://github.com/Ashik234/Matchday",
-      live: "https://matchday-worldcup.vercel.app",
     },
   ],
   awards: [
